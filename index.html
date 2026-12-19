@@ -53,15 +53,19 @@
       </div>
 
       <div class="stats-strip">
+        <div class="stat-pill highlight"><strong id="heroDlCount">0</strong><span>Total Download</span></div>
         <div class="stat-pill"><strong>29+</strong><span>Efek DSP Bawaan</span></div>
         <div class="stat-pill"><strong>11</strong><span>Tema Konsol</span></div>
         <div class="stat-pill"><strong>16</strong><span>Sample Pads</span></div>
-        <div class="stat-pill"><strong>11.7 MB</strong><span>Ringan &amp; Portable</span></div>
+        <div class="stat-pill"><strong>6.0 MB</strong><span>Ringan &amp; Portable</span></div>
       </div>
 
       <div class="console-stage" id="consoleStage">
         <div class="console-frame">
+          <button type="button" class="slide-arrow prev" id="slidePrev" aria-label="Tema sebelumnya">‹</button>
           <img id="heroPreviewImg" src="assets/rainbow.png" alt="Preview GEN MIXER" />
+          <button type="button" class="slide-arrow next" id="slideNext" aria-label="Tema berikutnya">›</button>
+          <div class="slide-caption" id="slideCaption">Tema 11 • GEN Rainbow (Auto-Slide)</div>
         </div>
       </div>
 
@@ -216,6 +220,13 @@
 
         <a id="downloadLink" href="https://github.com/alimin11/gen-mixer/releases/download/v1.0.5/GEN_MIXER_V1.0.5.zip" class="btn btn-glow">↓ Download Gratis untuk Windows (64-bit)</a>
 
+        <div class="dl-meta-bar" aria-live="polite">
+          <div class="dl-meta-chip accent">⬇ Total Unduhan: <strong id="detailDlCount">Memuat...</strong></div>
+          <div class="dl-meta-chip">🏷 Versi: <strong id="detailVersion">v1.0.5</strong></div>
+          <div class="dl-meta-chip">📦 Ukuran ZIP: <strong id="detailSize">5.94 MB</strong></div>
+          <div class="dl-meta-chip">📅 Rilis: <strong id="detailDate">20 Des 2026</strong></div>
+        </div>
+
         <div id="langkah-download" class="dl-steps">
           <div class="dl-step">
             <div class="step-num">1</div>
@@ -303,22 +314,117 @@
   </div>
 
   <script>
-    // Interactive Theme Preview Switcher
+    // Interactive Theme Preview Auto-Slide Carousel
     const heroImg = document.getElementById('heroPreviewImg');
+    const slideCaption = document.getElementById('slideCaption');
+    const consoleStage = document.getElementById('consoleStage');
+    const themeSwitcher = document.querySelector('.theme-switcher');
+    const themePills = Array.from(document.querySelectorAll('.theme-pill'));
     const rootStyle = document.documentElement.style;
-    document.querySelectorAll('.theme-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.theme-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        heroImg.classList.add('fading');
-        rootStyle.setProperty('--hero-glow', btn.dataset.glow1);
-        rootStyle.setProperty('--hero-glow-2', btn.dataset.glow2);
-        setTimeout(() => {
-          heroImg.src = btn.dataset.img;
-          heroImg.classList.remove('fading');
-        }, 160);
-      });
+    let curSlide = 0;
+    let slideTimer = null;
+    let isPaused = false;
+    const SLIDE_MS = 3600;
+
+    function restartPillAnimation(activeBtn) {
+      activeBtn.classList.remove('active');
+      void activeBtn.offsetWidth; // trigger reflow to restart progress bar
+      activeBtn.classList.add('active');
+    }
+
+    function showSlide(index, restartTimer = true) {
+      curSlide = (index + themePills.length) % themePills.length;
+      const btn = themePills[curSlide];
+      themePills.forEach(b => b.classList.remove('active'));
+      restartPillAnimation(btn);
+
+      heroImg.classList.add('fading');
+      rootStyle.setProperty('--hero-glow', btn.dataset.glow1);
+      rootStyle.setProperty('--hero-glow-2', btn.dataset.glow2);
+      if (slideCaption) {
+        slideCaption.textContent = btn.innerText.trim() + '  •  Geser Otomatis';
+      }
+      setTimeout(() => {
+        heroImg.src = btn.dataset.img;
+        heroImg.classList.remove('fading');
+      }, 170);
+
+      if (restartTimer) startAutoSlide();
+    }
+
+    function startAutoSlide() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        if (!isPaused && !document.getElementById('lightbox').classList.contains('open')) {
+          showSlide(curSlide + 1, false);
+        }
+      }, SLIDE_MS);
+    }
+
+    themePills.forEach((btn, idx) => {
+      btn.addEventListener('click', () => showSlide(idx, true));
     });
+    document.getElementById('slidePrev').addEventListener('click', () => showSlide(curSlide - 1, true));
+    document.getElementById('slideNext').addEventListener('click', () => showSlide(curSlide + 1, true));
+
+    [consoleStage, themeSwitcher].forEach(el => {
+      el.addEventListener('mouseenter', () => { isPaused = true; themeSwitcher.classList.add('paused'); });
+      el.addEventListener('mouseleave', () => { isPaused = false; themeSwitcher.classList.remove('paused'); });
+    });
+    startAutoSlide();
+
+    // Live Download Counter & Release Details from GitHub Releases API
+    function formatIdDate(isoStr) {
+      if (!isoStr) return '-';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return '-';
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    async function loadDownloadStats() {
+      const heroEl = document.getElementById('heroDlCount');
+      const detEl = document.getElementById('detailDlCount');
+      const verEl = document.getElementById('detailVersion');
+      const sizeEl = document.getElementById('detailSize');
+      const dateEl = document.getElementById('detailDate');
+      try {
+        const res = await fetch('https://api.github.com/repos/alimin11/gen-mixer/releases', {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const releases = await res.json();
+        let total = 0;
+        let latest = null;
+        if (Array.isArray(releases)) {
+          releases.forEach((rel, i) => {
+            if (i === 0) latest = rel;
+            if (Array.isArray(rel.assets)) {
+              rel.assets.forEach(a => {
+                total += Number(a.download_count || 0);
+              });
+            }
+          });
+        }
+        const formatted = total.toLocaleString('id-ID');
+        heroEl.textContent = formatted;
+        detEl.textContent = formatted + ' kali';
+        if (latest) {
+          if (latest.tag_name) verEl.textContent = latest.tag_name;
+          if (latest.published_at) dateEl.textContent = formatIdDate(latest.published_at);
+          if (Array.isArray(latest.assets) && latest.assets.length > 0) {
+            const mb = (latest.assets[0].size / (1024 * 1024)).toFixed(2);
+            sizeEl.textContent = mb + ' MB';
+            if (latest.assets[0].browser_download_url) {
+              document.getElementById('downloadLink').href = latest.assets[0].browser_download_url;
+            }
+          }
+        }
+      } catch (err) {
+        heroEl.textContent = 'Live';
+        detEl.textContent = 'Tersedia di GitHub';
+      }
+    }
+    loadDownloadStats();
 
     // Copy + Toast notification
     let toastTimer = null;
