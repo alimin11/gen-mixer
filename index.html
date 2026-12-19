@@ -26,7 +26,7 @@
         <a href="#download">Download</a>
         <a href="#donasi">Donasi</a>
       </nav>
-      <a href="#download" class="btn btn-glow btn-sm">↓ Download Gratis</a>
+      <a href="https://github.com/alimin11/gen-mixer/releases/download/v1.0.5/GEN_MIXER_V1.0.5.zip" class="btn btn-glow btn-sm js-download-trigger">↓ Download Gratis</a>
     </header>
   </div>
 
@@ -48,7 +48,7 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#download" class="btn btn-glow">↓ Download GEN MIXER (Gratis)</a>
+        <a href="https://github.com/alimin11/gen-mixer/releases/download/v1.0.5/GEN_MIXER_V1.0.5.zip" class="btn btn-glow js-download-trigger">↓ Download GEN MIXER (Gratis)</a>
         <a href="#donasi" class="btn btn-emerald">♡ Donasi Seikhlasnya</a>
       </div>
 
@@ -218,7 +218,7 @@
           Tema Spesial (#9 Classic, #10 Digital Orange, #11 GEN Rainbow) punya <strong>Trial 30 menit gratis</strong> per PC!
         </p>
 
-        <a id="downloadLink" href="https://github.com/alimin11/gen-mixer/releases/download/v1.0.5/GEN_MIXER_V1.0.5.zip" class="btn btn-glow">↓ Download Gratis untuk Windows (64-bit)</a>
+        <a id="downloadLink" href="https://github.com/alimin11/gen-mixer/releases/download/v1.0.5/GEN_MIXER_V1.0.5.zip" class="btn btn-glow js-download-trigger">↓ Download Gratis untuk Windows (64-bit)</a>
 
         <div class="dl-meta-bar" aria-live="polite">
           <div class="dl-meta-chip accent">⬇ Total Unduhan: <strong id="detailDlCount">Memuat...</strong></div>
@@ -285,13 +285,15 @@
 
           <div class="donate-card" style="justify-content:center;">
             <div>
-              <div class="d-label">Konfirmasi &amp; Bantuan</div>
-              <div class="d-value" id="emailVal" style="margin:12px 0 8px;">aliminleo@gmail.com</div>
-              <div class="d-note" style="margin-bottom:16px;">Kirim konfirmasi donasi, saran fitur baru, atau permintaan tema spesial #9, #10, #11.</div>
+              <div class="d-label">WhatsApp &amp; Konfirmasi Admin</div>
+              <div class="d-value" id="waVal" style="margin:10px 0 4px;">081231289361</div>
+              <div class="d-note" style="margin-bottom:10px;" id="emailVal">aliminleo@gmail.com</div>
+              <div class="d-note" style="margin-bottom:14px;">Kirim konfirmasi donasi, saran fitur baru, atau permintaan tema spesial #9, #10, #11.</div>
             </div>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-              <button type="button" class="btn btn-emerald btn-sm" onclick="copyText('emailVal')">Salin Email</button>
-              <a href="mailto:aliminleo@gmail.com?subject=Donasi%20%2F%20Info%20GEN%20MIXER" class="btn btn-sm">Kirim Email</a>
+              <a href="https://wa.me/6281231289361?text=Halo%20Admin%20GEN%20MIXER%2C%20saya%20mau%20tanya%20%2F%20konfirmasi%20donasi." target="_blank" rel="noopener" class="btn btn-wa btn-sm">💬 Chat WhatsApp</a>
+              <button type="button" class="btn btn-emerald btn-sm" onclick="copyText('waVal')">Salin WA</button>
+              <a href="mailto:aliminleo@gmail.com?subject=Donasi%20%2F%20Info%20GEN%20MIXER" class="btn btn-sm">Email</a>
             </div>
           </div>
         </div>
@@ -301,9 +303,30 @@
 
   <footer>
     <div class="container">
-      <p><strong>GEN MIXER V1.0.5</strong> — by Genzo &nbsp;|&nbsp; <a href="mailto:aliminleo@gmail.com">aliminleo@gmail.com</a></p>
+      <p><strong>GEN MIXER V1.0.5</strong> — by Genzo &nbsp;|&nbsp; <a href="https://wa.me/6281231289361" target="_blank" rel="noopener">WA: 081231289361</a> &nbsp;|&nbsp; <a href="mailto:aliminleo@gmail.com">aliminleo@gmail.com</a></p>
     </div>
   </footer>
+
+  <!-- Download + Donation Popup Modal -->
+  <div id="donateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeDonateModal" aria-label="Tutup">×</button>
+      <div class="modal-status"><span class="pulse-dot"></span> Download otomatis dimulai!</div>
+      <h3 id="donateModalTitle">Terima Kasih! Donasi Seikhlasnya</h3>
+      <p class="modal-sub">
+        <strong>GEN MIXER</strong> 100% gratis dipakai. Jika bermanfaat, kamu bisa mendukung pengembangan berikutnya seikhlasnya lewat QRIS di bawah:
+      </p>
+      <div class="qris-box">
+        <img src="assets/qris.jpg" alt="QRIS Donasi GEN MIXER — Toko zian" onclick="openLightbox(this.src)" />
+      </div>
+      <div class="d-note"><strong style="color:#f8fafc;">Toko zian</strong> · NMID: ID1023262892640</div>
+      <div class="modal-actions">
+        <a href="https://wa.me/6281231289361?text=Halo%20Admin%20GEN%20MIXER%2C%20saya%20sudah%20download%20dan%20mau%20donasi%20%2F%20tanya." target="_blank" rel="noopener" class="btn btn-wa btn-sm">💬 WA: 081231289361</a>
+        <button type="button" class="btn btn-sm" id="btnCloseModalText">Tutup</button>
+      </div>
+      <a id="modalFallbackLink" class="modal-fallback" href="https://github.com/alimin11/gen-mixer/releases/download/v1.0.5/GEN_MIXER_V1.0.5.zip">Klik di sini jika file belum ter-download otomatis</a>
+    </div>
+  </div>
 
   <!-- Toast -->
   <div id="toast" class="toast">Tersalin ke clipboard!</div>
@@ -415,7 +438,12 @@
             const mb = (latest.assets[0].size / (1024 * 1024)).toFixed(2);
             sizeEl.textContent = mb + ' MB';
             if (latest.assets[0].browser_download_url) {
-              document.getElementById('downloadLink').href = latest.assets[0].browser_download_url;
+              const dlUrl = latest.assets[0].browser_download_url;
+              document.getElementById('downloadLink').href = dlUrl;
+              document.getElementById('modalFallbackLink').href = dlUrl;
+              document.querySelectorAll('.js-download-trigger').forEach(el => {
+                el.href = dlUrl;
+              });
             }
           }
         }
@@ -446,6 +474,38 @@
     }
     document.querySelectorAll('.console-frame img, .plugin-card img').forEach(img => {
       img.addEventListener('click', () => openLightbox(img.src));
+    });
+
+    // Download Popup (Show Donation Modal + Trigger Instant Auto-Download)
+    const donateModal = document.getElementById('donateModal');
+    function openDonateModalAndDownload(url) {
+      document.getElementById('modalFallbackLink').href = url;
+      donateModal.classList.add('open');
+
+      // Trigger instant download cleanly
+      const a = document.createElement('a');
+      a.href = url;
+      a.setAttribute('download', '');
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 1200);
+    }
+
+    document.querySelectorAll('.js-download-trigger').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openDonateModalAndDownload(btn.getAttribute('href'));
+      });
+    });
+
+    function closeDonateModal() {
+      donateModal.classList.remove('open');
+    }
+    document.getElementById('closeDonateModal').addEventListener('click', closeDonateModal);
+    document.getElementById('btnCloseModalText').addEventListener('click', closeDonateModal);
+    donateModal.addEventListener('click', (e) => {
+      if (e.target === donateModal) closeDonateModal();
     });
 
     // Smooth Scroll Reveal
