@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GEN MIXER V1.0.7 — Digital Audio Mixer Windows Gratis</title>
-  <meta name="description" content="GEN MIXER adalah digital audio mixer Windows 10/11 gratis & ringan dengan 29 efek DSP bawaan, VST3, Karaoke Media Player, 16 Sample Pads, dan 11 tema interaktif." />
+  <meta name="description" content="GEN MIXER adalah digital audio mixer Windows 10/11 gratis & ringan dengan 29 efek DSP bawaan, VST3, Karaoke Media Player, 16 Sample Pads, dan 13 tema interaktif." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -44,7 +44,7 @@
       <p class="hero-sub">
         Langsung pakai tanpa ribet install. Lengkap dengan <strong>29 plugin DSP bawaan</strong>,
         dukungan <strong>VST3</strong>, <strong>Auto-Tune &amp; Sub-Bass</strong>,
-        <strong>Media Player Karaoke</strong>, dan <strong>11 tema konsol</strong> yang bisa kamu ganti sesuka hati.
+        <strong>Media Player Karaoke</strong>, dan <strong>13 tema konsol</strong> yang bisa kamu ganti sesuka hati.
       </p>
 
       <div class="hero-actions">
@@ -55,7 +55,7 @@
       <div class="stats-strip">
         <div class="stat-pill highlight"><strong id="heroDlCount">0</strong><span>Total Download</span></div>
         <div class="stat-pill"><strong>29+</strong><span>Efek DSP Bawaan</span></div>
-        <div class="stat-pill"><strong>11</strong><span>Tema Konsol</span></div>
+        <div class="stat-pill"><strong>13</strong><span>Tema Konsol</span></div>
         <div class="stat-pill"><strong>16</strong><span>Sample Pads</span></div>
         <div class="stat-pill"><strong>6.0 MB</strong><span>Ringan &amp; Portable</span></div>
       </div>
@@ -63,15 +63,29 @@
       <div class="console-stage" id="consoleStage">
         <div class="console-frame">
           <button type="button" class="slide-arrow prev" id="slidePrev" aria-label="Tema sebelumnya">‹</button>
-          <img id="heroPreviewImg" src="assets/rainbow.png" alt="Preview GEN MIXER" />
+          <img id="heroPreviewImg" src="assets/cubase.png" alt="Preview GEN MIXER" />
           <button type="button" class="slide-arrow next" id="slideNext" aria-label="Tema berikutnya">›</button>
-          <div class="slide-caption" id="slideCaption">Tema 11 • GEN Rainbow (Auto-Slide)</div>
+          <div class="slide-caption" id="slideCaption">Tema 13 • GEN Cubase (Auto-Slide)</div>
         </div>
       </div>
 
       <!-- Interactive Theme Switcher -->
       <div class="theme-switcher" role="group" aria-label="Pilih preview tema GEN MIXER">
         <button class="theme-pill active" type="button"
+                data-img="assets/cubase.png"
+                data-glow1="rgba(255, 59, 92, 0.28)"
+                data-glow2="rgba(56, 189, 248, 0.26)">
+          <span class="swatch" style="background:linear-gradient(135deg,#ef4444,#22c55e,#06b6d4,#ec4899);"></span>
+          13. GEN Cubase
+        </button>
+        <button class="theme-pill" type="button"
+                data-img="assets/slate.png"
+                data-glow1="rgba(132, 204, 22, 0.26)"
+                data-glow2="rgba(100, 116, 139, 0.24)">
+          <span class="swatch" style="background:#84cc16;"></span>
+          12. GEN Studio Slate
+        </button>
+        <button class="theme-pill" type="button"
                 data-img="assets/rainbow.png"
                 data-glow1="rgba(236, 72, 153, 0.28)"
                 data-glow2="rgba(56, 189, 248, 0.26)">
