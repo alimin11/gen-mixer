@@ -23,6 +23,7 @@
       <nav class="nav-links">
         <a href="#fitur">Fitur</a>
         <a href="#plugin">Plugin DSP</a>
+        <a href="#vst-plugin">VST3 Gratis</a>
         <a href="#download">Download</a>
         <a href="#donasi">Donasi</a>
       </nav>
@@ -214,6 +215,63 @@
             <p>Pantau loudness Momentary, Short-Term, Integrated, dan True Peak langsung dari konsol Master.</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standalone & VST3 Plugin Download: GEN Crossover 6 Way Pro -->
+  <section id="vst-plugin" class="section reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" style="color:#38bdf8;">Standalone &amp; VST3 Gratis</span>
+        <h2>GEN Crossover 6 Way Pro <span class="rainbow-text">v1.1.0</span></h2>
+        <p>Digital audio crossover 6-jalur untuk sound system &amp; DAW — lengkap dengan installer otomatis Standalone + VST3 64-bit.</p>
+      </div>
+
+      <div class="dl-panel" style="max-width:1020px; margin:0 auto;">
+        <div class="hero-badge" style="margin-bottom:16px;">
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>v1.1.0 • 12-Ch Multi-Out VST3 &amp; Standalone • 32-bit Float • Gratis</span>
+        </div>
+
+        <div class="console-frame" style="margin:0 auto 22px; max-width:920px; border-radius:14px; overflow:hidden; cursor:zoom-in;">
+          <img src="assets/crossover6way.png" alt="Preview GEN Crossover 6 Way Pro v1.1.0" style="width:100%; display:block;" onclick="openLightbox(this.src)" />
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:22px;">
+          <span class="dl-meta-chip">6-Way: Sub • Low • Low Mid • Mid • High Mid • High</span>
+          <span class="dl-meta-chip">Linkwitz-Riley 12 / 24 / 48 dB/Oct</span>
+          <span class="dl-meta-chip">Delay, Phase 180°, Mute &amp; Solo per Band</span>
+          <span class="dl-meta-chip">FFT In/Out &amp; White Sum Graph</span>
+          <span class="dl-meta-chip">Preset, A/B, Undo/Redo &amp; Lock</span>
+        </div>
+
+        <a id="crossoverDownloadLink" href="https://github.com/alimin11/gen-mixer/releases/download/crossover-v1.1.0/GEN_Crossover_6_Way_Pro_v1.1.0_Setup.zip" class="btn btn-glow js-download-trigger">↓ Download GEN Crossover 6 Way Pro (Gratis)</a>
+
+        <div class="dl-meta-bar" aria-live="polite">
+          <div class="dl-meta-chip accent">⬇ Unduhan: <strong id="crossoverDlCount">Memuat...</strong></div>
+          <div class="dl-meta-chip">🏷 Versi: <strong id="crossoverVersion">v1.1.0</strong></div>
+          <div class="dl-meta-chip">📦 Ukuran ZIP: <strong id="crossoverSize">5.44 MB</strong></div>
+          <div class="dl-meta-chip">📅 Rilis: <strong id="crossoverDate">24 Des 2026</strong></div>
+        </div>
+
+        <div class="dl-steps">
+          <div class="dl-step">
+            <div class="step-num">1</div>
+            <h4>Download &amp; Ekstrak</h4>
+            <p>Unduh <code>GEN_Crossover_6_Way_Pro_v1.1.0_Setup.zip</code> lalu klik kanan → <strong>Extract All</strong>.</p>
+          </div>
+          <div class="dl-step">
+            <div class="step-num">2</div>
+            <h4>Jalankan Installer</h4>
+            <p>Klik <code>Install_GEN_Crossover_6_Way_Pro.exe</code> (klik kanan <strong>Run as administrator</strong> agar VST3 ikut terpasang ke DAW).</p>
+          </div>
+          <div class="dl-step">
+            <div class="step-num">3</div>
+            <h4>Pakai Langsung / Di DAW</h4>
+            <p>Buka lewat shortcut Desktop (Standalone) atau rescan plugin VST3 di Cubase / FL Studio / REAPER / Studio One.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -424,46 +482,71 @@
       const verEl = document.getElementById('detailVersion');
       const sizeEl = document.getElementById('detailSize');
       const dateEl = document.getElementById('detailDate');
+      const xoDlEl = document.getElementById('crossoverDlCount');
+      const xoVerEl = document.getElementById('crossoverVersion');
+      const xoSizeEl = document.getElementById('crossoverSize');
+      const xoDateEl = document.getElementById('crossoverDate');
       try {
         const res = await fetch('https://api.github.com/repos/alimin11/gen-mixer/releases', {
           headers: { 'Accept': 'application/vnd.github+json' }
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const releases = await res.json();
-        let total = 0;
-        let latest = null;
+        let mixerTotal = 0;
+        let mixerLatest = null;
+        let xoTotal = 0;
+        let xoLatest = null;
         if (Array.isArray(releases)) {
-          releases.forEach((rel, i) => {
-            if (i === 0) latest = rel;
+          releases.forEach((rel) => {
+            const tag = String(rel.tag_name || '').toLowerCase();
+            const isXo = tag.startsWith('crossover-');
+            let relCount = 0;
             if (Array.isArray(rel.assets)) {
-              rel.assets.forEach(a => {
-                total += Number(a.download_count || 0);
-              });
+              rel.assets.forEach(a => { relCount += Number(a.download_count || 0); });
+            }
+            if (isXo) {
+              xoTotal += relCount;
+              if (!xoLatest) xoLatest = rel;
+            } else {
+              mixerTotal += relCount;
+              if (!mixerLatest) mixerLatest = rel;
             }
           });
         }
-        const formatted = total.toLocaleString('id-ID');
+        const formatted = mixerTotal.toLocaleString('id-ID');
         heroEl.textContent = formatted;
         detEl.textContent = formatted + ' kali';
-        if (latest) {
-          if (latest.tag_name) verEl.textContent = latest.tag_name;
-          if (latest.published_at) dateEl.textContent = formatIdDate(latest.published_at);
-          if (Array.isArray(latest.assets) && latest.assets.length > 0) {
-            const mb = (latest.assets[0].size / (1024 * 1024)).toFixed(2);
+        if (mixerLatest) {
+          if (mixerLatest.tag_name) verEl.textContent = mixerLatest.tag_name;
+          if (mixerLatest.published_at) dateEl.textContent = formatIdDate(mixerLatest.published_at);
+          if (Array.isArray(mixerLatest.assets) && mixerLatest.assets.length > 0) {
+            const mb = (mixerLatest.assets[0].size / (1024 * 1024)).toFixed(2);
             sizeEl.textContent = mb + ' MB';
-            if (latest.assets[0].browser_download_url) {
-              const dlUrl = latest.assets[0].browser_download_url;
+            if (mixerLatest.assets[0].browser_download_url) {
+              const dlUrl = mixerLatest.assets[0].browser_download_url;
               document.getElementById('downloadLink').href = dlUrl;
               document.getElementById('modalFallbackLink').href = dlUrl;
               document.querySelectorAll('.js-download-trigger').forEach(el => {
-                el.href = dlUrl;
+                if (el.id !== 'crossoverDownloadLink') el.href = dlUrl;
               });
+            }
+          }
+        }
+        if (xoDlEl) xoDlEl.textContent = xoTotal.toLocaleString('id-ID') + ' kali';
+        if (xoLatest) {
+          if (xoVerEl && xoLatest.tag_name) xoVerEl.textContent = xoLatest.tag_name.replace(/^crossover-/i, '');
+          if (xoDateEl && xoLatest.published_at) xoDateEl.textContent = formatIdDate(xoLatest.published_at);
+          if (Array.isArray(xoLatest.assets) && xoLatest.assets.length > 0) {
+            if (xoSizeEl) xoSizeEl.textContent = (xoLatest.assets[0].size / (1024 * 1024)).toFixed(2) + ' MB';
+            if (xoLatest.assets[0].browser_download_url) {
+              document.getElementById('crossoverDownloadLink').href = xoLatest.assets[0].browser_download_url;
             }
           }
         }
       } catch (err) {
         heroEl.textContent = 'Live';
         detEl.textContent = 'Tersedia di GitHub';
+        if (xoDlEl) xoDlEl.textContent = 'Tersedia di GitHub';
       }
     }
     loadDownloadStats();
